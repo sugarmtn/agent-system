@@ -6,6 +6,10 @@
 
 @agent-system/AGENT.md
 
+If AGENT.md's "§1. Operating Mode" is not in your context, the submodule is not checked out
+and this session is ungoverned: stop, run `git submodule update --init agent-system`, read
+`agent-system/AGENT.md`, and only then start the first step.
+
 | | |
 |---|---|
 | Agent-system pin | `<full 40-char sha>` |
