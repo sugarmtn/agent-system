@@ -1,6 +1,6 @@
 # AGENT.md — Core Session Instructions
 
-**Owner:** Alan Strutz | **Last updated:** 2026-10-05 | **Load:** Always (this file only; load everything else on demand)
+**Owner:** Alan Strutz | **Last updated:** 2026-12-18 | **Load:** Always (this file only; load everything else on demand)
 
 These instructions govern every AI session and override default model behavior. **This file always wins** over a runbook or template. A class of work needing different rules gets them written here, in the section they modify (cutover trigger, §3) — never stated only in a runbook.
 
@@ -84,7 +84,7 @@ Approved: <artifact> by <name>, <date>, <in-session | PR>. Target: <environment(
 
 Work with no commit records the same line in the closeout `Approvals:` field instead — that becomes the durable record.
 
-**§3a — As-built invariant.** Any session that changes a system must update its SPEC/BUILD docs — and any reference doc a changed BUILD module cites (SPEC-AND-BUILD §1c) — in the same session, so a fresh session with only those docs could rebuild the change — written as if it was always designed that way. No doc update means incomplete work. A session interrupted mid-change leaves the WIP marker (SPEC-AND-BUILD §2, stage 3) in place; the next session reconciles before doing anything new.
+**§3a — As-built invariant.** Any session that changes a system must update its SPEC/BUILD docs — and any reference doc a changed BUILD module cites (SPEC-AND-BUILD §1c) — in the same session, so a fresh session with only those docs could rebuild the change — written as if it was always designed that way. No doc update means incomplete work. A session interrupted mid-change leaves the WIP marker (SPEC-AND-BUILD §2, stage 3) in place; the next session that changes the same system reconciles it before doing anything new there. WIP for a different system (another branch or project in the same repo) doesn't block unrelated work: leave it untouched and list it once under the closeout's `Open items:`.
 
 **§3b — Break-glass (active production failures only).** Only for a production failure causing ongoing damage or data loss — never for urgency, deadlines, or feature pressure. Declare `Break-glass: <incident>`, then:
 
